@@ -97,8 +97,9 @@ class TestUpgrades(unittest.TestCase):
             "source_url": "https://example.com",
             "uid": "news:123",
         }
-        sheet_row = tracker_main.to_sheet_row(row, "2026-11-28 19:00")
+        sheet_row = tracker_main.to_sheet_row(row, "2026-11-28 19:00", domain_map={"토스": "금융"})
         self.assertEqual(sheet_row[5], "[2026-11-28] 내용")
+        self.assertEqual(sheet_row[12], "금융")
 
     def test_load_android_rows_from_directory(self):
         with tempfile.TemporaryDirectory() as tmp:

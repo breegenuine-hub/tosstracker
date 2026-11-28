@@ -18,7 +18,8 @@ from lib.text import strip_html
 log = logging.getLogger(__name__)
 
 FEED = "https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko"
-COMPANY_HINTS = ("토스", "배민", "우아한형제들", "쿠팡", "컬리")
+COMPANY_HINTS = ("토스", "카카오페이", "네이버페이", "배민", "우아한형제들", "쿠팡이츠", "요기요",
+                 "쿠팡", "컬리", "올리브영", "네이버플러스 스토어", "무신사", "지그재그", "에이블리")
 
 
 def _infer_company(query: str) -> str:
@@ -34,9 +35,11 @@ def collect(queries, per_query: int = 5, ua: str | None = None, when: str = "7d"
         if isinstance(item, dict):
             query = (item.get("query") or "").strip()
             company = (item.get("company") or "").strip() or _infer_company(query)
+            domain = (item.get("domain") or "").strip()
         else:
             query = str(item).strip()
             company = _infer_company(query)
+            domain = ""
         if not query:
             continue
         effective_query = query if ("when:" in query or not when) else f"{query} when:{when}"
@@ -58,6 +61,7 @@ def collect(queries, per_query: int = 5, ua: str | None = None, when: str = "7d"
             rows.append({
                 "uid": "news:" + hashlib.sha1(link.encode("utf-8")).hexdigest()[:16],
                 "company": company,
+                "domain": domain,
                 "channel": "news",
                 "kind": "market",
                 "title": title,

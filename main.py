@@ -32,7 +32,7 @@ from lib.dedupe import load_seen, new_only, save_seen
 from lib.state import load_json, save_json
 
 HEADER = ["수집일시", "기업", "채널", "유형", "제목", "변경 요약", "추정 가설",
-          "추정 KPI", "신뢰도", "원문 URL", "해시", "스냅샷 경로"]
+          "추정 KPI", "신뢰도", "원문 URL", "해시", "스냅샷 경로", "도메인"]
 
 # 채널별 기본 신뢰도: 공식 글/채용 = 상, 스토어/리뷰/뉴스/GitHub = 중, 화면 캡처 = 하
 CONFIDENCE = {"tech_blog": "상", "app_store": "상", "career_jd": "상",
@@ -185,14 +185,29 @@ def load_android_rows(target_path: str | pathlib.Path) -> list[dict]:
     return rows
 
 
-def to_sheet_row(row: dict, collected_at: str) -> list:
+def build_domain_map(cfg: dict) -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    for c in cfg.get("companies") or []:
+        dom = (c.get("domain") or "").strip()
+        if not dom:
+            continue
+        if c.get("name"):
+            mapping[c["name"]] = dom
+        if c.get("key"):
+            mapping[c["key"]] = dom
+    return mapping
+
+
+def to_sheet_row(row: dict, collected_at: str, domain_map: dict[str, str] | None = None) -> list:
     summary = (row.get("summary") or "").strip()
     date_tag = normalize_date_tag(row.get("published_at", ""))
     if date_tag and not summary.startswith(f"[{date_tag}]"):
         summary = f"[{date_tag}] {summary}".strip()
+    company = row.get("company", "")
+    domain = (row.get("domain") or "").strip() or (domain_map or {}).get(company, "") or "업계"
     return [
         collected_at,
-        row.get("company", ""),
+        company,
         row.get("channel", ""),
         row.get("kind", ""),
         row.get("title", ""),
@@ -203,6 +218,7 @@ def to_sheet_row(row: dict, collected_at: str) -> list:
         row.get("source_url", ""),
         row.get("uid", ""),
         row.get("png", ""),
+        domain,
     ]
 
 
@@ -293,9 +309,10 @@ def main(argv=None) -> int:
             itunes_prev=itunes_prev, itunes_next=itunes_next,
             jobs_prev=jobs_prev, jobs_next=jobs_next)
 
+    domain_map = build_domain_map(cfg)
     seen = load_seen()
     fresh = new_only(rows, seen)
-    sheet_rows = [to_sheet_row(row, collected_at) for row in fresh]
+    sheet_rows = [to_sheet_row(row, collected_at, domain_map=domain_map) for row in fresh]
 
     print(f"수집 {len(rows)}건 / 신규 {len(fresh)}건 (중복 {len(rows) - len(fresh)}건)")
     for name, stat in stats.items():

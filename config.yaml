@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-# 토스·배민·쿠팡·컬리 실험/개편 추적기 설정
+# 도메인 묶음별(배달·이커머스·패션·금융) 앱/서비스 실험·개편 추적기 설정
 # 추적 대상을 바꾸려면 이 파일만 고치면 됩니다. (코드 수정 불필요)
 # ─────────────────────────────────────────────────────────────
 
@@ -7,7 +7,7 @@ settings:
   user_agent: "TossTracker/1.0 (+personal research)"
   request_timeout: 25          # 초
   retries: 3                   # 403/429/5xx 시 재시도 (1s → 4s → 12s)
-  max_items_per_feed: 20       # RSS 1개 피드에서 읽을 최대 글 수
+  max_items_per_feed: 10       # RSS 1개 피드에서 읽을 최대 글 수
   max_news_per_query: 5        # 뉴스 검색어 1개당 최대 건수
   news_when: "7d"              # Google News 기간 제한(오래된 기사 혼입 방지)
   output_dir: "output"         # --dry-run 결과 JSON/CSV 저장 위치
@@ -15,23 +15,12 @@ settings:
   pixel_diff_threshold: 0.005  # 픽셀 변화율 0.5% 이상이면 UI 변경으로 판단
 
 companies:
-  - key: toss
-    name: 토스
-    rss:
-      - "https://toss.tech/rss.xml"
-    itunes_id: 839333328
-    play_id: viva.republica.toss
-    career_source: toss
-    github_org: toss
-    web:
-      - "https://toss.im/"
-
+  # ── 1) 배달 · 퀵커머스 ─────────────────────────────────────
   - key: baemin
     name: 배민
+    domain: 배달
     rss:
-      # 우아한형제들 기술블로그. 데이터센터 IP에서는 403(Cloudflare)이 납니다.
-      # rss_fallback: rss2json 은 직접 요청이 막힐 때만 공개 변환 서비스를 거쳐 읽습니다.
-      # (원치 않으면 이 한 줄을 지우면 됩니다 — 그때는 배민 RSS 를 건너뜁니다.)
+      # 우아한형제들 기술블로그. 데이터센터 IP에서는 403(Cloudflare) → rss2json 자동 우회
       - "https://techblog.woowahan.com/feed/"
     rss_fallback: rss2json
     itunes_id: 378084485
@@ -40,8 +29,24 @@ companies:
     web:
       - "https://www.baemin.com/"
 
+  - key: coupang_eats
+    name: 쿠팡이츠
+    domain: 배달
+    rss: []
+    itunes_id: 1445504255
+    play_id: com.coupang.mobile.eats
+
+  - key: yogiyo
+    name: 요기요
+    domain: 배달
+    rss: []
+    itunes_id: 543831532
+    play_id: com.fineapp.yogiyo
+
+  # ── 2) 종합 이커머스 · 장보기 ──────────────────────────────
   - key: coupang
     name: 쿠팡
+    domain: 이커머스
     rss: []                    # 뉴스룸(news.coupang.com)은 403 → 뉴스 키워드로 대체
     itunes_id: 454434967
     play_id: com.coupang.mobile
@@ -52,8 +57,8 @@ companies:
 
   - key: kurly
     name: 컬리
+    domain: 이커머스
     rss:
-      # /feed/ 는 403, /rss.xml 만 열립니다.
       - "https://helloworld.kurly.com/rss.xml"
     itunes_id: 1080244833
     play_id: com.dbs.kurly.m2
@@ -62,15 +67,78 @@ companies:
     web:
       - "https://www.kurly.com/"
 
-# 참고용(필요할 때 companies 로 옮겨 쓰세요)
-# reference_apps:
-#   - { key: coupang_eats, name: 쿠팡이츠, itunes_id: 1445504255, play_id: com.coupang.mobile.eats }
-#   - { key: yogiyo,       name: 요기요,   itunes_id: 543831532 }
+  - key: oliveyoung
+    name: 올리브영
+    domain: 이커머스
+    rss:
+      - "https://oliveyoung.tech/rss.xml"
+    itunes_id: 873779010
+    play_id: com.oliveyoung
+
+  - key: naver_shopping
+    name: 네이버플러스 스토어
+    domain: 이커머스
+    rss: []
+    itunes_id: 6738063154
+    play_id: com.navercorp.navershopping
+
+  # ── 3) 패션 · 버티컬 커머스 ────────────────────────────────
+  - key: musinsa
+    name: 무신사
+    domain: 패션
+    rss:
+      - "https://medium.com/feed/musinsa-tech"
+    itunes_id: 1003139529
+    play_id: com.musinsa.store
+
+  - key: zigzag
+    name: 지그재그
+    domain: 패션
+    rss:
+      - "https://devblog.kakaostyle.com/ko/index.xml"
+    itunes_id: 976131101
+    play_id: com.croquis.zigzag
+
+  - key: ably
+    name: 에이블리
+    domain: 패션
+    rss: []
+    itunes_id: 1084960428
+    play_id: com.banhala.android
+
+  # ── 4) 금융 · 핀테크 슈퍼앱 ────────────────────────────────
+  - key: toss
+    name: 토스
+    domain: 금융
+    rss:
+      - "https://toss.tech/rss.xml"
+    itunes_id: 839333328
+    play_id: viva.republica.toss
+    career_source: toss
+    github_org: toss
+    web:
+      - "https://toss.im/"
+
+  - key: kakaopay
+    name: 카카오페이
+    domain: 금융
+    rss:
+      - "https://tech.kakaopay.com/rss"
+    itunes_id: 1464496236
+    play_id: com.kakaopay.app
+
+  - key: naverpay
+    name: 네이버페이
+    domain: 금융
+    rss: []
+    itunes_id: 1554807824
+    play_id: com.naverfin.payapp
 
 news_queries:
-  - "토스 실험 OR A/B"
-  - "배민 개편 OR 실험"
-  - "쿠팡 UI 개편"
-  - "컬리 개인화 추천"
-  - "이커머스 MAU"
-  - "핀테크 간편결제 점유율"
+  - { query: "배민 OR 쿠팡이츠 개편 OR 실험", company: "배민", domain: "배달" }
+  - { query: "쿠팡 OR 네이버플러스 스토어 UI 개편", company: "쿠팡", domain: "이커머스" }
+  - { query: "컬리 OR 올리브영 개인화 추천", company: "컬리", domain: "이커머스" }
+  - { query: "무신사 OR 지그재그 OR 에이블리 앱 개편", company: "무신사", domain: "패션" }
+  - { query: "토스 OR 카카오페이 OR 네이버페이 실험 OR 개편", company: "토스", domain: "금융" }
+  - { query: "이커머스 MAU", company: "업계", domain: "이커머스" }
+  - { query: "핀테크 간편결제 점유율", company: "업계", domain: "금융" }
