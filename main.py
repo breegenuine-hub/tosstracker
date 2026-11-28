@@ -27,19 +27,21 @@ import sys
 import requests
 import yaml
 
-from collectors import itunes, news, play, reviews, rss, snapshot
+from collectors import github_org, itunes, jobs, news, play, reviews, rss, snapshot
 from lib.dedupe import load_seen, new_only, save_seen
 from lib.state import load_json, save_json
 
 HEADER = ["수집일시", "기업", "채널", "유형", "제목", "변경 요약", "추정 가설",
           "추정 KPI", "신뢰도", "원문 URL", "해시", "스냅샷 경로"]
 
-# 채널별 기본 신뢰도: 공식 글 = 상, 스토어/리뷰/뉴스 = 중, 화면 캡처 = 하
-CONFIDENCE = {"tech_blog": "상", "app_store": "상", "app_reviews": "중",
-              "play_store": "중", "news": "중", "web_snapshot": "하", "app_snapshot": "하"}
+# 채널별 기본 신뢰도: 공식 글/채용 = 상, 스토어/리뷰/뉴스/GitHub = 중, 화면 캡처 = 하
+CONFIDENCE = {"tech_blog": "상", "app_store": "상", "career_jd": "상",
+              "app_reviews": "중", "play_store": "중", "news": "중",
+              "github_org": "중", "web_snapshot": "하", "app_snapshot": "하"}
 
-COLLECTORS = ("rss", "itunes", "reviews", "news", "play", "snapshot")
+COLLECTORS = ("rss", "itunes", "reviews", "jobs", "github", "news", "play", "snapshot")
 ITUNES_STATE_PATH = pathlib.Path("data/itunes_state.json")
+JOBS_STATE_PATH = pathlib.Path("data/jobs_state.json")
 
 log = logging.getLogger("tracker")
 
@@ -70,7 +72,8 @@ def normalize_date_tag(published_at: str) -> str:
 
 
 def run_collectors(cfg: dict, only: list[str], itunes_prev: dict | None = None,
-                   itunes_next: dict | None = None) -> tuple[list[dict], dict]:
+                   itunes_next: dict | None = None, jobs_prev: dict | None = None,
+                   jobs_next: dict | None = None) -> tuple[list[dict], dict]:
     """수집기를 순서대로 실행. 하나가 죽어도 나머지는 계속 돕니다."""
     companies = cfg.get("companies", [])
     settings = cfg.get("settings", {}) or {}
@@ -115,6 +118,23 @@ def run_collectors(cfg: dict, only: list[str], itunes_prev: dict | None = None,
         except Exception as exc:  # noqa: BLE001
             log.error("리뷰 수집기 오류: %s", exc)
             record("reviews", [], str(exc))
+
+    if "jobs" in only:
+        try:
+            record("jobs", jobs.collect(
+                companies, timeout=timeout, retries=retries, ua=ua,
+                prev_state=jobs_prev, next_state=jobs_next))
+        except Exception as exc:  # noqa: BLE001
+            log.error("채용공고 수집기 오류: %s", exc)
+            record("jobs", [], str(exc))
+
+    if "github" in only:
+        try:
+            record("github", github_org.collect(
+                companies, timeout=timeout, retries=retries, ua=ua))
+        except Exception as exc:  # noqa: BLE001
+            log.error("GitHub 수집기 오류: %s", exc)
+            record("github", [], str(exc))
 
     if "news" in only:
         try:
@@ -249,7 +269,10 @@ def main(argv=None) -> int:
 
     itunes_prev = load_json(ITUNES_STATE_PATH, default={})
     itunes_next = dict(itunes_prev)
+    jobs_prev = load_json(JOBS_STATE_PATH, default={})
+    jobs_next = dict(jobs_prev)
     ran_itunes = False
+    ran_jobs = False
 
     if args.import_android:
         try:
@@ -264,7 +287,11 @@ def main(argv=None) -> int:
         if unknown:
             parser.error(f"알 수 없는 수집기: {', '.join(unknown)}")
         ran_itunes = "itunes" in selected
-        rows, stats = run_collectors(cfg, selected, itunes_prev=itunes_prev, itunes_next=itunes_next)
+        ran_jobs = "jobs" in selected
+        rows, stats = run_collectors(
+            cfg, selected,
+            itunes_prev=itunes_prev, itunes_next=itunes_next,
+            jobs_prev=jobs_prev, jobs_next=jobs_next)
 
     seen = load_seen()
     fresh = new_only(rows, seen)
@@ -286,7 +313,11 @@ def main(argv=None) -> int:
             save_seen(seen)
             if ran_itunes:
                 save_json(itunes_next, ITUNES_STATE_PATH)
-            print("상태 갱신: data/seen.json" + (" + data/itunes_state.json" if ran_itunes else ""))
+            if ran_jobs:
+                save_json(jobs_next, JOBS_STATE_PATH)
+            print("상태 갱신: data/seen.json"
+                  + (" + data/itunes_state.json" if ran_itunes else "")
+                  + (" + data/jobs_state.json" if ran_jobs else ""))
         return 0
 
     sheet_id = os.environ.get("SHEET_ID", "").strip()
@@ -311,6 +342,8 @@ def main(argv=None) -> int:
     save_seen(seen)          # 적재 성공 뒤에만 상태 갱신
     if ran_itunes:
         save_json(itunes_next, ITUNES_STATE_PATH)
+    if ran_jobs:
+        save_json(jobs_next, JOBS_STATE_PATH)
     failures = sum(1 for s in stats.values() if s["error"])
     notify(f"[tracker] 수집 {len(rows)}건 / 신규 {written}건 / 실패 수집기 {failures}")
     print(f"적재 {written}건 → raw_수집로그")

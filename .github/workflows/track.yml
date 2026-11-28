@@ -50,6 +50,7 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python main.py --verbose
 
       - name: Save web snapshots cache
@@ -75,6 +76,6 @@ jobs:
         run: |
           git config user.name  "tracker-bot"
           git config user.email "tracker-bot@users.noreply.github.com"
-          git add data/seen.json data/itunes_state.json 2>/dev/null || git add data/seen.json
+          git add data/seen.json data/itunes_state.json data/jobs_state.json 2>/dev/null || git add data/seen.json
           git commit -m "state: $(date -u +%F)" || echo "no change"
           git push || true

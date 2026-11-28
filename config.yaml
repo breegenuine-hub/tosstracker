@@ -21,6 +21,8 @@ companies:
       - "https://toss.tech/rss.xml"
     itunes_id: 839333328
     play_id: viva.republica.toss
+    career_source: toss
+    github_org: toss
     web:
       - "https://toss.im/"
 
@@ -34,6 +36,7 @@ companies:
     rss_fallback: rss2json
     itunes_id: 378084485
     play_id: com.sampleapp
+    career_source: baemin
     web:
       - "https://www.baemin.com/"
 
@@ -42,6 +45,8 @@ companies:
     rss: []                    # 뉴스룸(news.coupang.com)은 403 → 뉴스 키워드로 대체
     itunes_id: 454434967
     play_id: com.coupang.mobile
+    career_source: coupang
+    github_org: coupang
     web:
       - "https://www.coupang.com/"
 
@@ -52,6 +57,8 @@ companies:
       - "https://helloworld.kurly.com/rss.xml"
     itunes_id: 1080244833
     play_id: com.dbs.kurly.m2
+    career_source: kurly
+    github_org: thefarmersfront
     web:
       - "https://www.kurly.com/"
 

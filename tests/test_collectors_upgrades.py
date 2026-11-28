@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 import main as tracker_main
-from collectors import itunes, news, reviews, snapshot
+from collectors import github_org, itunes, jobs, news, reviews, snapshot
 
 
 class TestUpgrades(unittest.TestCase):
@@ -118,6 +118,44 @@ class TestUpgrades(unittest.TestCase):
                 snapshot.collect([{"key": "toss", "name": "토스", "web": ["https://toss.im/"]}],
                                  out_dir=tmp, threshold=0.02)
             self.assertEqual(mock_cmp.call_args.kwargs.get("threshold"), 0.02)
+
+    def test_jobs_collector_summarizes_and_detects_new_roles(self):
+        fake_jobs = [
+            {"id": "1", "title": "Data Analyst (그로스 실험)", "url": "https://ex/1"},
+            {"id": "2", "title": "상품 가격 전략(B마트)", "url": "https://ex/2"},
+            {"id": "3", "title": "총무 담당자", "url": "https://ex/3"},
+        ]
+        prev = {"baemin": {"focus_ids": ["1"]}}
+        nxt = {}
+        with patch.dict("collectors.jobs.FETCHERS", {"baemin": lambda **kw: (fake_jobs, "https://ex/")}):
+            rows = jobs.collect([{"key": "baemin", "name": "배민", "career_source": "baemin"}],
+                                prev_state=prev, next_state=nxt)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["channel"], "career_jd")
+        self.assertIn("전체 3건 중 데이터·프로덕트·그로스 2건", rows[0]["summary"])
+        self.assertIn("신규 핵심 +1건(상품 가격 전략(B마트))", rows[0]["summary"])
+        self.assertEqual(nxt["baemin"]["focus_ids"], ["1", "2"])
+
+    def test_github_org_filters_recent_non_fork_repos(self):
+        import datetime
+        recent = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=2)).strftime("%Y-%m-%dT00:00:00Z")
+        fake_resp = MagicMock()
+        fake_resp.json.return_value = [
+            {"name": "active-sdk", "archived": False, "fork": False, "pushed_at": recent,
+             "language": "TypeScript", "stargazers_count": 420, "description": "새 SDK",
+             "html_url": "https://github.com/toss/active-sdk"},
+            {"name": "old-repo", "archived": False, "fork": False, "pushed_at": "2020-01-01T00:00:00Z",
+             "language": "Python", "stargazers_count": 1, "description": "old",
+             "html_url": "https://github.com/toss/old-repo"},
+            {"name": "forked", "archived": False, "fork": True, "pushed_at": recent,
+             "language": "Go", "stargazers_count": 5, "description": "fork",
+             "html_url": "https://github.com/toss/forked"},
+        ]
+        with patch("collectors.github_org.get", return_value=fake_resp):
+            rows = github_org.collect([{"key": "toss", "name": "토스", "github_org": "toss"}])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["channel"], "github_org")
+        self.assertIn("toss/active-sdk", rows[0]["title"])
 
 
 if __name__ == "__main__":
