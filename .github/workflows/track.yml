@@ -1,0 +1,80 @@
+name: tracker
+
+on:
+  schedule:
+    - cron: "0 1 * * 1,3,5"   # UTC 01:00 = KST 10:00 (월·수·금)
+  workflow_dispatch:           # 수동 실행 버튼
+
+permissions:
+  contents: write              # data/seen.json 커밋용
+
+concurrency:
+  group: tracker
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+
+      - name: Install python packages
+        run: pip install -r requirements.txt
+
+      - name: Install Playwright chromium
+        continue-on-error: true      # 실패해도 RSS·iTunes·Play 수집은 계속
+        run: python -m playwright install --with-deps chromium
+
+      - name: Restore previous web snapshots
+        uses: actions/cache/restore@v4
+        with:
+          path: snapshots
+          key: snapshots-${{ github.run_id }}
+          restore-keys: |
+            snapshots-
+
+      - name: Run collectors
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+        run: python main.py --verbose
+
+      - name: Save web snapshots cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: snapshots
+          key: snapshots-${{ github.run_id }}
+
+      - name: Upload run output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracker-output-${{ github.run_number }}
+          path: |
+            output/
+            snapshots/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Persist state
+        if: success()
+        run: |
+          git config user.name  "tracker-bot"
+          git config user.email "tracker-bot@users.noreply.github.com"
+          git add data/seen.json data/itunes_state.json 2>/dev/null || git add data/seen.json
+          git commit -m "state: $(date -u +%F)" || echo "no change"
+          git push || true

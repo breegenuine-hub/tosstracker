@@ -1,0 +1,72 @@
+# ─────────────────────────────────────────────────────────────
+# 안드로이드 공기계 앱 자동 캡처 설정  (android_capture.py 가 읽습니다)
+# 대상 앱·대기 시간은 여기만 고치면 됩니다. 코드 수정은 필요 없습니다.
+# 자세한 배경: docs/안드로이드-ADB-앱-자동캡처-가이드.md
+# ─────────────────────────────────────────────────────────────
+
+adb:
+  binary: "adb"        # adb 가 PATH 에 없으면 절대경로로. 예) "C:/platform-tools/adb.exe"
+  serial: ""           # 기기를 2대 이상 꽂았을 때만. `adb devices` 앞 열 값
+  command_timeout: 30  # adb 명령 1개당 제한(초). 폰이 느리면 45 정도로
+
+timing:
+  # ── "쉬면서 찍되 너무 느리지 않게"의 핵심 값 ──
+  jitter_min: 1.8        # 화면 전환·스크롤 사이 랜덤 대기(초) 최소
+  jitter_max: 3.5        #                              최대 (실제로는 이 사이에서 매번 다르게)
+  settle_after_launch: 3.0  # 앱 실행 직후 첫 캡처 전 대기(초). 광고·스플래시가 길면 4~5
+  app_timeout: 180       # 앱 1개 최대 소요(초). 넘으면 그 앱만 중단하고 다음 앱으로
+  stable_stop: 2         # 연속 2회 같은 화면이면 스크롤을 일찍 끝냄(끝까지 안 내려도 됨)
+  swipe_ms: 320          # 스와이프 1회 동작 시간(ms). 너무 짧으면 튕김
+  swipe_fraction: 0.70   # 한 번에 넘기는 화면 비율(0.7 = 화면의 70%)
+
+scrolls:
+  default: 2             # 앱별 scrolls 값이 없을 때 쓰는 기본 스크롤 횟수(0~3 권장)
+
+capture:
+  demo_mode: true        # 상태바 고정(시계 10:15·배터리 100%·알림 숨김) → 픽셀 비교 노이즈 감소
+  wake: true             # 화면이 꺼져 있으면 자동으로 깨우기(KEYCODE_WAKEUP)
+  keep_awake: true       # USB 충전 중 화면 유지(svc power stayon true)
+
+detect:
+  black_mean_max: 12.0   # 평균 밝기 이하면 '검정 화면' 후보
+  black_std_max: 3.0     # 표준편차 이하면 '단색' → FLAG_SECURE(보안 화면) 판정
+  pixel_diff_threshold: 0.005  # 직전 실행 대비 0.5% 이상 픽셀이 다르면 '변경'
+
+output:
+  dir: "output"          # 결과는 output/android_YYYYMMDD/run_HHMMSS/ 에 쌓입니다
+  keep_runs: 3           # 하루에 여러 번 돌릴 때 하루치 실행 폴더를 이 개수만 남김
+
+# ── 대상 앱 ──────────────────────────────────────────────────
+# enabled: false 로 두면 그냥 건너뜁니다. --only toss,baemin 으로 골라 실행할 수도 있습니다.
+apps:
+  - key: baemin
+    name: 배민
+    package: com.sampleapp
+    enabled: true
+    scrolls: 2
+    secure_expected: false
+    memo: "홈 → 추천/카테고리 → 매장 목록 순으로 스크롤"
+
+  - key: coupang
+    name: 쿠팡
+    package: com.coupang.mobile
+    enabled: true
+    scrolls: 2
+    secure_expected: false
+    memo: "첫 화면에 광고 배너가 많아 settle_after_launch 4초 권장"
+
+  - key: kurly
+    name: 컬리
+    package: com.dbs.kurly.m2
+    enabled: true
+    scrolls: 1
+    secure_expected: false
+    memo: "상품 이미지 로딩이 느린 편 — 스크롤 1~2회면 충분"
+
+  - key: toss
+    name: 토스
+    package: viva.republica.toss
+    enabled: true
+    scrolls: 0
+    secure_expected: true
+    memo: "FLAG_SECURE 로 검게 나오는 게 정상. 판정 라벨 FLAG_SECURE_BLOCKED 는 오류가 아닙니다"
