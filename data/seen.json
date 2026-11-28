@@ -1,8 +1,15 @@
 [
+"gh:toss:apps-in-toss-unity-sdk:2026-11-26",
+"gh:toss:create-ait-app:2026-11-28",
+"gh:toss:granite:2026-11-26",
 "ios:baemin:16.33.0",
 "ios:coupang:9.4.8",
 "ios:kurly:3.87.0",
 "ios:toss:5.287.0",
+"jd:baemin:2026-11-28",
+"jd:coupang:2026-11-28",
+"jd:kurly:2026-11-28",
+"jd:toss:2026-11-28",
 "news:0d6747d053560e04",
 "news:1b8fcb4ca3cba4b5",
 "news:2182582cda7750eb",
@@ -77,5 +84,8 @@
 "rss:e7d55aa516ebdec0",
 "rss:ebe2cbfbd3044579",
 "rss:f2281d6db09a930a",
-"rss:f9688986f9037ae4"
+"rss:f9688986f9037ae4",
+"web:baemin-www-baemin-com:20261128-2032",
+"web:coupang-www-coupang-com:20261128-2032",
+"web:kurly-www-kurly-com:20261128-2032"
 ]
