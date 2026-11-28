@@ -1,0 +1,42 @@
+{
+  "baemin": {
+    "bytes": "376376320",
+    "min_os": "17.0",
+    "rating": 4.69471,
+    "rating_count": 2674097,
+    "release_date": "2026-11-24T10:47:00Z",
+    "shots_count": 7,
+    "shots_hash": "1799766720e9",
+    "version": "16.33.0"
+  },
+  "coupang": {
+    "bytes": "289645568",
+    "min_os": "15.1",
+    "rating": 3.22343,
+    "rating_count": 31536,
+    "release_date": "2026-11-27T02:46:35Z",
+    "shots_count": 10,
+    "shots_hash": "7e49c9be18ab",
+    "version": "9.4.8"
+  },
+  "kurly": {
+    "bytes": "121469952",
+    "min_os": "17.0",
+    "rating": 4.80958,
+    "rating_count": 350012,
+    "release_date": "2026-11-24T05:00:12Z",
+    "shots_count": 8,
+    "shots_hash": "2102950305e2",
+    "version": "3.87.0"
+  },
+  "toss": {
+    "bytes": "478237696",
+    "min_os": "18.0",
+    "rating": 4.22753,
+    "rating_count": 92087,
+    "release_date": "2026-11-27T08:43:03Z",
+    "shots_count": 6,
+    "shots_hash": "8baed0fd6a8e",
+    "version": "5.287.0"
+  }
+}
