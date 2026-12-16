@@ -3,27 +3,27 @@
     "bytes": "198161408",
     "min_os": "17.0",
     "rating": 4.73026,
-    "rating_count": 569381,
+    "rating_count": 569435,
     "release_date": "2026-12-11T23:07:55Z",
     "shots_count": 8,
     "shots_hash": "aacb00dd09fd",
     "version": "2.429.0"
   },
   "baemin": {
-    "bytes": "390563840",
+    "bytes": "390694912",
     "min_os": "17.0",
     "rating": 4.6946,
-    "rating_count": 2673943,
-    "release_date": "2026-12-08T10:37:21Z",
+    "rating_count": 2673932,
+    "release_date": "2026-12-15T23:06:11Z",
     "shots_count": 7,
-    "shots_hash": "3e89ac71ed06",
-    "version": "16.35.0"
+    "shots_hash": "57a205c0952e",
+    "version": "16.36.0"
   },
   "coupang": {
     "bytes": "301508608",
     "min_os": "15.1",
-    "rating": 3.2225,
-    "rating_count": 31650,
+    "rating": 3.22249,
+    "rating_count": 31655,
     "release_date": "2026-12-11T05:20:37Z",
     "shots_count": 10,
     "shots_hash": "7e49c9be18ab",
@@ -32,68 +32,68 @@
   "coupang_eats": {
     "bytes": "305580032",
     "min_os": "15.0",
-    "rating": 4.84257,
-    "rating_count": 717982,
+    "rating": 4.8425,
+    "rating_count": 718570,
     "release_date": "2026-12-11T11:22:40Z",
     "shots_count": 7,
     "shots_hash": "6e2ca145fd41",
     "version": "1.26.0"
   },
   "kakaopay": {
-    "bytes": "280102912",
+    "bytes": "281947136",
     "min_os": "18.0",
-    "rating": 4.55353,
-    "rating_count": 30403,
-    "release_date": "2026-12-07T01:35:44Z",
+    "rating": 4.55323,
+    "rating_count": 30405,
+    "release_date": "2026-12-15T01:58:29Z",
     "shots_count": 8,
     "shots_hash": "3cba73416588",
-    "version": "26.10.10"
+    "version": "26.11.0"
   },
   "kurly": {
-    "bytes": "122589184",
+    "bytes": "126514176",
     "min_os": "17.0",
     "rating": 4.8095,
-    "rating_count": 350023,
-    "release_date": "2026-12-08T05:00:14Z",
+    "rating_count": 350025,
+    "release_date": "2026-12-15T05:00:38Z",
     "shots_count": 8,
     "shots_hash": "2102950305e2",
-    "version": "3.88.0"
+    "version": "3.88.1"
   },
   "musinsa": {
-    "bytes": "253889536",
+    "bytes": "324237312",
     "min_os": "15.1",
     "rating": 4.0335,
     "rating_count": 52753,
-    "release_date": "2026-12-09T01:00:23Z",
+    "release_date": "2026-12-16T00:55:22Z",
     "shots_count": 9,
     "shots_hash": "5a537a18a353",
-    "version": "4.99.0"
+    "version": "4.100.0"
   },
   "naver_shopping": {
     "bytes": "200138752",
     "min_os": "16.0",
-    "rating": 4.85458,
-    "rating_count": 273514,
+    "rating": 4.85459,
+    "rating_count": 274005,
     "release_date": "2026-12-11T01:59:10Z",
     "shots_count": 7,
     "shots_hash": "ff5d855a0a0d",
     "version": "2.10.10"
   },
   "naverpay": {
-    "bytes": "324751360",
+    "bytes": "326264832",
     "min_os": "17.0",
-    "rating": 4.77592,
-    "rating_count": 35393,
-    "release_date": "2026-12-04T01:11:58Z",
+    "rating": 4.77587,
+    "rating_count": 35394,
+    "release_date": "2026-12-16T02:03:39Z",
     "shots_count": 10,
-    "shots_hash": "90e5fa7e4ce7",
-    "version": "3.11.0"
+    "shots_hash": "3c492eee2461",
+    "version": "3.11.1"
   },
   "oliveyoung": {
     "bytes": "139454464",
     "min_os": "17.0",
-    "rating": 4.67814,
-    "rating_count": 37060,
+    "rating": 4.67817,
+    "rating_count": 37066,
     "release_date": "2026-12-07T00:54:48Z",
     "shots_count": 10,
     "shots_hash": "7f2c23b10375",
@@ -113,20 +113,20 @@
     "bytes": "207955968",
     "min_os": "15.0",
     "rating": 4.68692,
-    "rating_count": 862683,
+    "rating_count": 862705,
     "release_date": "2026-12-08T21:05:50Z",
     "shots_count": 8,
     "shots_hash": "383f9c61d8b3",
     "version": "10.9.0"
   },
   "zigzag": {
-    "bytes": "190102528",
+    "bytes": "191568896",
     "min_os": "17.0",
-    "rating": 4.37627,
-    "rating_count": 68349,
-    "release_date": "2026-12-07T01:51:14Z",
+    "rating": 4.37629,
+    "rating_count": 68351,
+    "release_date": "2026-12-15T03:21:08Z",
     "shots_count": 8,
-    "shots_hash": "82f7ba606fad",
-    "version": "9.27.0"
+    "shots_hash": "b0f2475e441b",
+    "version": "9.28.1"
   }
 }
