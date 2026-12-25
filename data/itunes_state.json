@@ -1,19 +1,19 @@
 {
   "ably": {
-    "bytes": "171890688",
+    "bytes": "172025856",
     "min_os": "17.0",
     "rating": 4.7302,
-    "rating_count": 569962,
-    "release_date": "2026-12-22T23:05:14Z",
+    "rating_count": 570085,
+    "release_date": "2026-12-23T23:07:15Z",
     "shots_count": 8,
     "shots_hash": "aacb00dd09fd",
-    "version": "2.434.0"
+    "version": "2.435.0"
   },
   "baemin": {
     "bytes": "390694912",
     "min_os": "17.0",
-    "rating": 4.69454,
-    "rating_count": 2673784,
+    "rating": 4.69449,
+    "rating_count": 2673830,
     "release_date": "2026-12-15T23:06:11Z",
     "shots_count": 7,
     "shots_hash": "57a205c0952e",
@@ -22,27 +22,27 @@
   "coupang": {
     "bytes": "302446592",
     "min_os": "15.1",
-    "rating": 3.22213,
-    "rating_count": 31697,
+    "rating": 3.22196,
+    "rating_count": 31717,
     "release_date": "2026-12-18T02:14:22Z",
     "shots_count": 10,
     "shots_hash": "7e49c9be18ab",
     "version": "9.5.1"
   },
   "coupang_eats": {
-    "bytes": "306628608",
+    "bytes": "307161088",
     "min_os": "15.0",
-    "rating": 4.84223,
-    "rating_count": 722708,
-    "release_date": "2026-12-17T01:34:27Z",
+    "rating": 4.84218,
+    "rating_count": 723540,
+    "release_date": "2026-12-24T01:36:15Z",
     "shots_count": 7,
     "shots_hash": "6e2ca145fd41",
-    "version": "1.27.0"
+    "version": "1.28.0"
   },
   "kakaopay": {
     "bytes": "281947136",
     "min_os": "18.0",
-    "rating": 4.55219,
+    "rating": 4.55222,
     "rating_count": 30417,
     "release_date": "2026-12-15T01:58:29Z",
     "shots_count": 8,
@@ -50,20 +50,20 @@
     "version": "26.11.0"
   },
   "kurly": {
-    "bytes": "126514176",
+    "bytes": "126346240",
     "min_os": "17.0",
-    "rating": 4.80947,
-    "rating_count": 350015,
-    "release_date": "2026-12-22T05:06:45Z",
+    "rating": 4.80948,
+    "rating_count": 350009,
+    "release_date": "2026-12-24T00:09:49Z",
     "shots_count": 8,
     "shots_hash": "2102950305e2",
-    "version": "3.89.0"
+    "version": "3.89.1"
   },
   "musinsa": {
     "bytes": "326014976",
     "min_os": "15.1",
-    "rating": 4.0428,
-    "rating_count": 53405,
+    "rating": 4.0484,
+    "rating_count": 53760,
     "release_date": "2026-12-23T01:01:29Z",
     "shots_count": 9,
     "shots_hash": "5a537a18a353",
@@ -72,8 +72,8 @@
   "naver_shopping": {
     "bytes": "209623040",
     "min_os": "17.0",
-    "rating": 4.8543,
-    "rating_count": 279170,
+    "rating": 4.85418,
+    "rating_count": 280490,
     "release_date": "2026-12-18T01:07:31Z",
     "shots_count": 7,
     "shots_hash": "ff5d855a0a0d",
@@ -82,8 +82,8 @@
   "naverpay": {
     "bytes": "326264832",
     "min_os": "17.0",
-    "rating": 4.7751,
-    "rating_count": 35411,
+    "rating": 4.775,
+    "rating_count": 35414,
     "release_date": "2026-12-16T02:03:39Z",
     "shots_count": 10,
     "shots_hash": "3c492eee2461",
@@ -92,8 +92,8 @@
   "oliveyoung": {
     "bytes": "147867648",
     "min_os": "17.0",
-    "rating": 4.67807,
-    "rating_count": 37143,
+    "rating": 4.67819,
+    "rating_count": 37155,
     "release_date": "2026-12-21T01:11:55Z",
     "shots_count": 10,
     "shots_hash": "b231f8bc57a1",
@@ -102,8 +102,8 @@
   "toss": {
     "bytes": "473614336",
     "min_os": "18.0",
-    "rating": 4.22456,
-    "rating_count": 92277,
+    "rating": 4.2242,
+    "rating_count": 92302,
     "release_date": "2026-12-18T06:32:16Z",
     "shots_count": 6,
     "shots_hash": "70ba546e384e",
@@ -112,8 +112,8 @@
   "yogiyo": {
     "bytes": "212159488",
     "min_os": "15.0",
-    "rating": 4.68688,
-    "rating_count": 862790,
+    "rating": 4.68687,
+    "rating_count": 862815,
     "release_date": "2026-12-23T00:29:11Z",
     "shots_count": 8,
     "shots_hash": "d2256369d3f9",
@@ -122,8 +122,8 @@
   "zigzag": {
     "bytes": "191568896",
     "min_os": "17.0",
-    "rating": 4.37647,
-    "rating_count": 68386,
+    "rating": 4.37643,
+    "rating_count": 68397,
     "release_date": "2026-12-15T03:21:08Z",
     "shots_count": 8,
     "shots_hash": "b0f2475e441b",
